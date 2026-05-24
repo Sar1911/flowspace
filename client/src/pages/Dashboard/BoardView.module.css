@@ -1,0 +1,168 @@
+/* ===== BOARDVIEW.MODULE.CSS ===== */
+
+.boardContainer {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  /* Smooth momentum scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+  /* Show scrollbar on desktop for discoverability */
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+  /* Prevent columns from shrinking below min-width */
+  min-height: calc(100vh - 160px);
+}
+
+.boardContainer::-webkit-scrollbar {
+  height: 6px;
+}
+.boardContainer::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* ---------- Column ---------- */
+.column {
+  background-color: #f1f2f4;
+  flex: 0 0 272px; /* fixed width, no shrink */
+  border-radius: 12px;
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+
+.column::-webkit-scrollbar {
+  width: 3px;
+}
+.column::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 3px;
+}
+
+.columnTitle {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 8px 10px;
+  color: #333;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+/* Task list area */
+.taskList {
+  flex: 1;
+  min-height: 10px;
+}
+
+/* ---------- Add card button ---------- */
+.addTaskBtn {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 13px;
+  color: #777;
+  border-radius: 8px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.addTaskBtn:hover {
+  background-color: #e2e4e9;
+  color: #111;
+}
+
+/* ===== LARGE DESKTOP (≥1400px) ===== */
+@media (min-width: 1400px) {
+  .column {
+    flex: 0 0 300px;
+  }
+}
+
+/* ===== TABLET (769px – 1024px) ===== */
+@media (max-width: 1024px) {
+  .column {
+    flex: 0 0 240px;
+    max-height: calc(100vh - 160px);
+  }
+
+  .boardContainer {
+    gap: 12px;
+    min-height: calc(100vh - 140px);
+  }
+}
+
+/* ===== SMALL TABLET (≤768px) ===== */
+@media (max-width: 768px) {
+  /* Switch to vertical stack — each column is full width */
+  .boardContainer {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: visible;
+    gap: 14px;
+    min-height: auto;
+    padding-bottom: 24px;
+  }
+
+  .column {
+    flex: none;
+    width: 100%;
+    max-height: none; /* let content expand freely */
+    overflow-y: visible;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .columnTitle {
+    font-size: 13px;
+    padding: 6px 4px 10px;
+  }
+
+  .addTaskBtn {
+    padding: 10px;
+    font-size: 13.5px;
+  }
+}
+
+/* ===== MOBILE (≤480px) ===== */
+@media (max-width: 480px) {
+  .boardContainer {
+    gap: 10px;
+  }
+
+  .column {
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .columnTitle {
+    font-size: 12.5px;
+    padding: 4px 4px 8px;
+  }
+
+  .addTaskBtn {
+    font-size: 13px;
+    padding: 9px 8px;
+  }
+}
+
+/* ===== SMALL MOBILE (≤360px) ===== */
+@media (max-width: 360px) {
+  .column {
+    padding: 6px;
+  }
+}

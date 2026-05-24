@@ -1,0 +1,189 @@
+/* ===== LOGIN.MODULE.CSS ===== */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8edf8 50%, #f4f5f7 100%);
+  padding: 24px 16px;
+}
+
+.card {
+  background: white;
+  padding: 48px 40px;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 12px 40px rgba(0, 97, 255, 0.08);
+  width: 100%;
+  max-width: 420px;
+}
+
+.title {
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.5px;
+}
+
+.inputGroup {
+  margin-bottom: 18px;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #444;
+  letter-spacing: 0.2px;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e3eb;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #1a1a2e;
+  background: #fafbff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: #0061ff;
+  box-shadow: 0 0 0 3px rgba(0, 97, 255, 0.1);
+  background: white;
+}
+
+.inputGroup input::placeholder {
+  color: #b0b7c3;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 13px;
+  background: #0061ff;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  margin-top: 8px;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.submitBtn:hover {
+  background: #0052d4;
+  box-shadow: 0 4px 16px rgba(0, 97, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.registerText {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.registerLink {
+  color: #0061ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.registerLink:hover {
+  color: #0052d4;
+  text-decoration: underline;
+}
+
+/* ===== TABLET (≤768px) ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 20px;
+    align-items: center;
+  }
+
+  .card {
+    padding: 36px 28px;
+    border-radius: 14px;
+    max-width: 480px;
+  }
+
+  .title {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+}
+
+/* ===== MOBILE (≤480px) ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 32px;
+    background: white;
+    min-height: 100vh;
+  }
+
+  .card {
+    padding: 28px 20px;
+    border-radius: 12px;
+    box-shadow: none;
+    border: none;
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .inputGroup {
+    margin-bottom: 16px;
+  }
+
+  .inputGroup input {
+    padding: 12px 14px;
+    font-size: 16px; /* prevents iOS auto-zoom */
+  }
+
+  .submitBtn {
+    padding: 14px;
+    font-size: 16px;
+  }
+}
+
+/* ===== SMALL MOBILE (≤360px) ===== */
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+    padding-top: 24px;
+  }
+
+  .card {
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+}
